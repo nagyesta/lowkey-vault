@@ -29,7 +29,7 @@ jackson = { strictly = "3.3.0" }
 jacksonAnnotations = { strictly = "2.23" }
 openApiUi = "3.2.1"
 
-abortMissionPlugin = "5.2.98"
+abortMissionPlugin = "5.2.106"
 lombokPlugin = "9.8.3"
 springBootPlugin = "4.2.0"
 gitVersionerPlugin = "1.6.7"

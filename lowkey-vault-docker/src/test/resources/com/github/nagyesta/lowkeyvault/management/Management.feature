@@ -1,9 +1,11 @@
 @Sequential
 Feature: Vault Management
 
+    @isolated
     Scenario: SWAGGER_01 Swagger UI is available
         When OpenAPI ui is available
 
+    @isolated
     @CreateVault
     Scenario: MANAGEMENT_01 A vault is created, deleted, then recovered.
         Given a vault is created with name vault-management
@@ -15,6 +17,7 @@ Feature: Vault Management
         And the vault named vault-management is recovered
         Then vault list contains vault-management with deletedOn as null
 
+    @isolated
     @CreateVault @TimeShift
     Scenario: MANAGEMENT_02 A vault is created, deleted then time is shifted by 91 days to let it expire.
         Given a vault is created with name vault-management-time
@@ -23,6 +26,7 @@ Feature: Vault Management
         When the time of the vault named vault-management-time is shifted by 91 days
         Then deleted vault list does not contain vault-management-time
 
+    @isolated
     @CreateVault @TimeShift
     Scenario: MANAGEMENT_03 A vault is created, time is shifted by 42 days for all vaults then change is verified.
         Given a vault is created with name vault-management-time-all
@@ -32,6 +36,7 @@ Feature: Vault Management
         And vault list is saved as updated
         And the time stamps of original and updated differ by 42 days
 
+    @isolated
     @CreateVault @TimeShift @Key @KeyCreate @EC
     Scenario: MANAGEMENT_04 A vault is created with a key rotation policy then time is shifted by 91 days to trigger auto rotate.
         Given a vault is created with name vault-management-time-auto-rotate

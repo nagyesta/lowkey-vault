@@ -1,7 +1,7 @@
 package com.github.nagyesta.lowkeyvault.steps;
 
 import org.jspecify.annotations.Nullable;
-import org.testng.Assert;
+import org.junit.jupiter.api.Assertions;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -12,37 +12,37 @@ import java.util.stream.Collectors;
 public class CommonAssertions {
 
     protected <T> void assertNotNull(final T actual) {
-        Assert.assertNotNull(actual);
+        Assertions.assertNotNull(actual);
     }
 
     protected <T> void assertTrue(
             final String message,
             final boolean actual) {
-        Assert.assertTrue(actual, message);
+        Assertions.assertTrue(actual, message);
     }
 
     protected <T> void assertTrue(final boolean actual) {
-        Assert.assertTrue(actual);
+        Assertions.assertTrue(actual);
     }
 
     protected <T> void assertFail(final String message) {
-        Assert.fail(message);
+        Assertions.fail(message);
     }
 
     protected <T> void assertNull(@Nullable final T actual) {
-        Assert.assertNull(actual);
+        Assertions.assertNull(actual);
     }
 
     protected <T> void assertEquals(
             final T expected,
             final T actual) {
-        Assert.assertEquals(actual, expected);
+        Assertions.assertEquals(expected, actual);
     }
 
     protected void assertArrayEquals(
             final byte[] expected,
             final byte[] actual) {
-        Assert.assertEquals(actual, expected);
+        Assertions.assertArrayEquals(expected, actual);
     }
 
     protected <K, V> void assertContainsEqualEntries(

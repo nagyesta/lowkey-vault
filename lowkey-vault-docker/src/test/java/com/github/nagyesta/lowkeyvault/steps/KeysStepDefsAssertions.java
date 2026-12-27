@@ -11,6 +11,7 @@ import io.cucumber.java.en.Then;
 import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.temporal.ChronoUnit;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -167,7 +168,9 @@ public class KeysStepDefsAssertions extends CommonAssertions {
 
     @Then("the decrypted value is {clearText}")
     public void theDecryptedValueIsClearText(final byte[] text) {
-        assertEquals(text, context.getDecryptResult().getPlainText());
+        final var textAsString = new String(text, StandardCharsets.UTF_8);
+        final var actualAsString = new String(context.getDecryptResult().getPlainText(), StandardCharsets.UTF_8);
+        assertEquals(textAsString, actualAsString);
     }
 
     @Then("the signature matches")

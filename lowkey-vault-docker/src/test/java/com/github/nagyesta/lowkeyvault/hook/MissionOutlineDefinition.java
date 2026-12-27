@@ -7,7 +7,7 @@ import com.github.nagyesta.abortmission.core.healthcheck.MissionHealthCheckEvalu
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
-import org.testng.SkipException;
+import org.opentest4j.TestAbortedException;
 
 import java.util.Map;
 import java.util.function.Consumer;
@@ -77,6 +77,6 @@ public class MissionOutlineDefinition extends LaunchAbortHook {
 
     @Override
     protected void doAbort() {
-        throw new SkipException("Aborting as the launch failure threshold is reached.");
+        throw new TestAbortedException("Aborting as the launch failure threshold is reached.");
     }
 }

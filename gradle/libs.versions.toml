@@ -23,7 +23,7 @@ cucumber = "8.1.0"
 mockitoCore = "5.25.0"
 jupiter = "6.1.3"
 abortMission = "7.1.185"
-checkstyle = "12.3.1"
+checkstyle = "14.5.0"
 jacoco = "0.8.16"
 jackson = { strictly = "3.3.1" }
 jacksonAnnotations = { strictly = "2.23" }
@@ -31,7 +31,7 @@ openApiUi = "3.3.0"
 
 abortMissionPlugin = "5.2.106"
 lombokPlugin = "9.8.3"
-springBootPlugin = "4.2.0"
+springBootPlugin = "4.2.1"
 gitVersionerPlugin = "1.6.7"
 owaspPlugin = "13.1.0"
 cycloneDxBomPlugin = "3.6.1"
@@ -98,12 +98,13 @@ azure-security-keyvault-certificates = { module = "com.azure:azure-security-keyv
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 
 jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "jupiter" }
+jupiter-platform-suite = { module = "org.junit.platform:junit-platform-suite", version.ref = "jupiter" }
 
 abort-mission-jupiter = { module = "com.github.nagyesta.abort-mission.boosters:abort.booster-junit-jupiter", version.ref = "abortMission" }
 abort-mission-cucumber = { module = "com.github.nagyesta.abort-mission.boosters:abort.booster-cucumber-jvm", version.ref = "abortMission" }
 
 cucumber-java = { module = "io.cucumber:cucumber-java", version.ref = "cucumber" }
-cucumber-testng = { module = "io.cucumber:cucumber-testng", version.ref = "cucumber" }
+cucumber-junit-platform-engine = { module = "io.cucumber:cucumber-junit-platform-engine", version.ref = "cucumber" }
 cucumber-picocontainer = { module = "io.cucumber:cucumber-picocontainer", version.ref = "cucumber" }
 
 jackson-core = { module = "tools.jackson.core:jackson-core", version.ref = "jackson" }
@@ -124,7 +125,7 @@ spring-boot-app = [
 ]
 spring-test = ["spring-boot-starter-test", "spring-test", "snake-yaml"]
 logback = ["logback-classic", "logback-core"]
-cucumber = ["cucumber-java", "cucumber-testng", "cucumber-picocontainer"]
+cucumber = ["cucumber-java", "cucumber-junit-platform-engine", "cucumber-picocontainer", "jupiter-platform-suite"]
 jackson = ["jackson-core", "jackson-annotations", "jackson-databind", "jackson-dataformat-xml"]
 jjwt = ["jjwt-api", "jjwt-impl", "jjwt-jackson"]
 tomcat = [

@@ -26,6 +26,8 @@ dependencies {
         exclude(group = "io.netty")
     }
     testImplementation(libs.bundles.cucumber)
+    testImplementation(libs.bundles.jackson)
+    testImplementation(libs.jupiter)
     testImplementation(libs.abort.mission.cucumber)
     testImplementation(libs.jspecify)
 }
@@ -122,9 +124,10 @@ tasks.test {
     inputs.file(rootProject.project(":lowkey-vault-app").tasks.named("bootJar").get().outputs.files.singleFile)
     outputs.file(layout.buildDirectory.file("reports/abort-mission/abort-mission-report.json").get().asFile)
     outputs.dir(layout.buildDirectory.dir("reports/cucumber").get().asFile)
-    useTestNG {
-        systemProperty("cucumber.execution.parallel.enabled", System.getProperty("test.parallel"))
+    useJUnitPlatform {
         systemProperty("cucumber.filter.tags", "not @ignore")
+        systemProperty("cucumber.execution.parallel.enabled", true)
+        systemProperty("cucumber.execution.exclusive-resources.isolated.read-write", "org.junit.platform.engine.support.hierarchical.ExclusiveResource.GLOBAL_KEY")
         systemProperty("abort-mission.report.directory", layout.buildDirectory.dir("reports/abort-mission/").get().asFile)
         systemProperty("abort-mission.force.abort.evaluators", rootProject.extra.get("dockerAbortGroups") as String)
         systemProperty("abort-mission.suppress.abort.evaluators", rootProject.extra.get("dockerSuppressGroups") as String)
